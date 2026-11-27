@@ -1,0 +1,31 @@
+doc,question,rank_L,rank_D,hit_L,hit_D,better,jaccard@5
+AMCOR,Has AMCOR's quick ratio improved or declined between FY2023 ,1047,25,False,False,D,0.0
+AMCOR,"What are major acquisitions that AMCOR has done in FY2023, F",10,28,False,False,L,0.0
+AMCOR,What industry does AMCOR primarily operate in?,14,16,False,False,L,0.0
+AMCOR,Does AMCOR have an improving gross margin profile as of FY20,294,7,False,False,D,0.0
+AMD,Does AMD have a reasonably healthy liquidity profile based o,1071,44,False,False,D,0.0
+AMD,What are the major products and services that AMD sells as o,7,127,False,False,L,0.25
+AMD,What drove revenue change as of the FY22 for AMD?,5,10,True,False,L,0.0
+AMD,What drove operating margin change as of the FY22 for AMD? I,4,2,True,True,D,0.1111111111111111
+AMD,"Among operations, investing, and financing activities, which",11,1,False,True,D,0.25
+AMD,"From FY21 to FY22, excluding Embedded, in which AMD reportin",1,2,True,True,L,0.1111111111111111
+AMD,Did AMD report customer concentration in FY22?,44,46,False,False,L,0.0
+AMERICANEXPRESS,Which debt securities are registered to trade on a national ,1,2,True,True,L,0.1111111111111111
+AMERICANEXPRESS,What are the geographies that American Express primarily ope,442,5,False,True,D,0.0
+AMERICANEXPRESS,Does AMEX have an improving operating margin profile as of 2,1166,192,False,False,D,0.0
+AMERICANEXPRESS,What drove gross margin change as of the FY2022 for American,1094,31,False,False,D,0.0
+AMERICANEXPRESS,How much has the effective tax rate of American Express chan,86,3,False,True,D,0.25
+AMERICANEXPRESS,What was the largest liability in American Express's Balance,205,19,False,False,D,0.0
+AMERICANEXPRESS,Was American Express able to retain card members during 2022,15,66,False,False,L,0.1111111111111111
+BOEING,Are there any product categories / service categories that r,981,1,False,True,D,0.0
+BOEING,Has Boeing reported any materially important ongoing legal b,50,1,False,True,D,0.0
+BOEING,Does Boeing have an improving gross margin profile as of FY2,1000,4,False,True,D,0.0
+BOEING,Who are the primary customers of Boeing as of FY2022?,38,53,False,False,L,0.0
+BOEING,Is Boeing's business subject to cyclicality?,330,86,False,False,D,0.0
+BOEING,What production rate changes is Boeing forecasting for FY202,1,39,True,False,L,0.0
+BOEING,How does Boeing's effective tax rate in FY2022 compare to FY,213,8,False,False,D,0.1111111111111111
+PEPSICO,What are the geographies that Pepsico primarily operates in ,9,52,False,False,L,0.0
+PEPSICO,Has Pepsico reported any materially important ongoing legal ,554,119,False,False,D,0.0
+PEPSICO,What is the quantity of restructuring costs directly outline,10,9,False,False,D,0.1111111111111111
+PEPSICO,What is the FY2022 unadjusted EBITDA less capex for PepsiCo?,3,30,True,False,L,0.0
+PEPSICO,What is the FY2022 unadjusted EBITDA % margin for PepsiCo? C,26,19,False,False,D,0.0
