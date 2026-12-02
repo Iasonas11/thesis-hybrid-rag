@@ -1,0 +1,19 @@
+# OpenSearch for local development: BM25 and kNN in the same system.
+# Start:  docker compose up -d
+# Stop:   docker compose down
+services:
+  opensearch:
+    image: opensearchproject/opensearch:3.7.0   # locked version, never "latest"
+    container_name: opensearch
+    environment:
+      - discovery.type=single-node              # one machine, not a cluster
+      - DISABLE_SECURITY_PLUGIN=true            # local development only, no passwords
+      - DISABLE_INSTALL_DEMO_CONFIG=true        # skip demo certificates
+      - OPENSEARCH_JAVA_OPTS=-Xms2g -Xmx2g      # 2 GB memory for OpenSearch
+    ports:
+      - "127.0.0.1:9200:9200"                   # reachable only from this computer
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data   # keep indexes after restart
+
+volumes:
+  opensearch-data:
