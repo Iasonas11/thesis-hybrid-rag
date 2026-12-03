@@ -1,0 +1,31 @@
+doc,question,correct,retrieved,rank,hit@5,same_co
+AMCOR,Has AMCOR's quick ratio improved or declined between FY2023 ,[51],"['AMERICANEXPRESS:149', 'AMERICANEXPRESS:15', 'AMERICANEXPRESS:150', 'AMERICANEXPRESS:14', 'AMERICANEXPRESS:64']",392,False,0
+AMCOR,"What are major acquisitions that AMCOR has done in FY2023, F",[63],"['AMCOR:143', 'AMCOR:129', 'AMCOR:144', 'AMCOR:148', 'PEPSICO:134']",26,False,4
+AMCOR,What industry does AMCOR primarily operate in?,[4],"['AMCOR:8', 'AMERICANEXPRESS:151', 'AMCOR:99', 'AMD:9', 'AMCOR:87']",29,False,3
+AMCOR,Does AMCOR have an improving gross margin profile as of FY20,[49],"['BOEING:50', 'AMD:48', 'BOEING:49', 'AMD:45', 'AMD:21']",38,False,0
+AMD,Does AMD have a reasonably healthy liquidity profile based o,[55],"['AMERICANEXPRESS:15', 'AMERICANEXPRESS:63', 'AMERICANEXPRESS:14', 'AMCOR:144', 'AMERICANEXPRESS:64']",661,False,0
+AMD,What are the major products and services that AMD sells as o,[3],"['AMD:10', 'AMD:59', 'AMD:6', 'AMD:9', 'AMD:23']",7,False,5
+AMD,What drove revenue change as of the FY22 for AMD?,[42],"['AMD:91', 'AMD:15', 'AMD:3', 'PEPSICO:333', 'AMD:42']",5,True,4
+AMD,What drove operating margin change as of the FY22 for AMD? I,[42],"['BOEING:119', 'AMD:48', 'PEPSICO:39', 'BOEING:36', 'AMD:61']",9,False,2
+AMD,"Among operations, investing, and financing activities, which",[57],"['AMERICANEXPRESS:71', 'AMD:57', 'AMD:50', 'AMCOR:41', 'AMD:58']",2,True,3
+AMD,"From FY21 to FY22, excluding Embedded, in which AMD reportin",[47],"['AMD:47', 'AMD:42', 'AMD:5', 'AMCOR:65', 'AMD:66']",1,True,4
+AMD,Did AMD report customer concentration in FY22?,[11],"['AMCOR:46', 'AMD:79', 'BOEING:18', 'PEPSICO:74', 'AMERICANEXPRESS:151']",86,False,1
+AMERICANEXPRESS,Which debt securities are registered to trade on a national ,[0],"['AMERICANEXPRESS:0', 'AMCOR:0', 'AMD:0', 'BOEING:0', 'AMERICANEXPRESS:2']",1,True,2
+AMERICANEXPRESS,What are the geographies that American Express primarily ope,[154],"['AMERICANEXPRESS:8', 'AMERICANEXPRESS:154', 'AMERICANEXPRESS:156', 'AMERICANEXPRESS:28', 'AMERICANEXPRESS:63']",2,True,5
+AMERICANEXPRESS,Does AMEX have an improving operating margin profile as of 2,[95],"['AMD:21', 'AMCOR:20', 'BOEING:119', 'BOEING:112', 'BOEING:36']",1086,False,0
+AMERICANEXPRESS,What drove gross margin change as of the FY2022 for American,[95],"['AMD:48', 'BOEING:50', 'BOEING:49', 'AMD:45', 'AMERICANEXPRESS:134']",587,False,1
+AMERICANEXPRESS,How much has the effective tax rate of American Express chan,[43],"['AMERICANEXPRESS:147', 'AMERICANEXPRESS:78', 'PEPSICO:16', 'AMERICANEXPRESS:83', 'AMERICANEXPRESS:145']",91,False,4
+AMERICANEXPRESS,What was the largest liability in American Express's Balance,[97],"['AMERICANEXPRESS:151', 'AMERICANEXPRESS:63', 'AMERICANEXPRESS:64', 'AMERICANEXPRESS:98', 'AMERICANEXPRESS:138']",15,False,5
+AMERICANEXPRESS,Was American Express able to retain card members during 2022,[44],"['AMERICANEXPRESS:28', 'AMERICANEXPRESS:84', 'AMERICANEXPRESS:27', 'AMERICANEXPRESS:85', 'AMERICANEXPRESS:3']",35,False,5
+BOEING,Are there any product categories / service categories that r,[61],"['AMD:66', 'AMERICANEXPRESS:85', 'PEPSICO:8', 'AMERICANEXPRESS:86', 'PEPSICO:32']",136,False,0
+BOEING,Has Boeing reported any materially important ongoing legal b,[112],"['BOEING:28', 'AMD:98', 'BOEING:3', 'BOEING:11', 'AMERICANEXPRESS:131']",25,False,3
+BOEING,Does Boeing have an improving gross margin profile as of FY2,[54],"['BOEING:50', 'AMD:48', 'BOEING:49', 'BOEING:34', 'AMD:45']",402,False,3
+BOEING,Who are the primary customers of Boeing as of FY2022?,"[7, 9, 13]","['BOEING:117', 'AMD:11', 'BOEING:4', 'PEPSICO:312', 'BOEING:11']",83,False,3
+BOEING,Is Boeing's business subject to cyclicality?,[7],"['AMD:19', 'BOEING:7', 'AMD:16', 'BOEING:11', 'BOEING:155']",2,True,3
+BOEING,What production rate changes is Boeing forecasting for FY202,[8],"['BOEING:52', 'AMCOR:76', 'BOEING:121', 'PEPSICO:113', 'BOEING:107']",9,False,3
+BOEING,How does Boeing's effective tax rate in FY2022 compare to FY,[54],"['PEPSICO:46', 'BOEING:42', 'BOEING:23', 'AMERICANEXPRESS:36', 'AMCOR:92']",112,False,2
+PEPSICO,What are the geographies that Pepsico primarily operates in ,"[3, 4]","['AMERICANEXPRESS:8', 'PEPSICO:99', 'BOEING:77', 'AMERICANEXPRESS:154', 'PEPSICO:14']",6,False,2
+PEPSICO,Has Pepsico reported any materially important ongoing legal ,[25],"['AMD:98', 'PEPSICO:24', 'AMERICANEXPRESS:131', 'AMERICANEXPRESS:76', 'PEPSICO:12']",213,False,2
+PEPSICO,What is the quantity of restructuring costs directly outline,[77],"['AMCOR:66', 'AMCOR:57', 'PEPSICO:78', 'AMCOR:34', 'AMCOR:31']",16,False,1
+PEPSICO,What is the FY2022 unadjusted EBITDA less capex for PepsiCo?,"[61, 63]","['AMCOR:55', 'AMERICANEXPRESS:103', 'AMD:57', 'PEPSICO:76', 'BOEING:58']",8,False,1
+PEPSICO,What is the FY2022 unadjusted EBITDA % margin for PepsiCo? C,"[61, 63]","['PEPSICO:53', 'AMCOR:145', 'AMCOR:55', 'PEPSICO:500', 'AMD:3']",59,False,2
