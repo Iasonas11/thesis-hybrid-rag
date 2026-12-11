@@ -217,3 +217,57 @@ Embedding: μια λίστα αριθμών (διάνυσμα) που αντιπ
 -
 
 **Επόμενο βήμα:** papers Cormack (RRF) και Thakur (BEIR), Zotero με 15+ πηγές, μετά OpenSearch σε Docker (Εβδομάδα 4).
+
+---
+
+## 2/12–3/12/2026: OpenSearch σε Docker (Εβδομάδα 4)
+
+**Στόχος:** BM25 και kNN στο ίδιο σύστημα (OpenSearch), για δίκαιη σύγκριση κόστους (ΕΕ4) και επειδή είναι πραγματικό σύστημα παραγωγής.
+
+**Τι έκανα:**
+- `docker-compose.yml`: OpenSearch **3.7.0** (Lucene **10.4.0**), ένας κόμβος, χωρίς security, μόνο στο 127.0.0.1 (commit `95f5c68`).
+- `opensearch-py==3.2.0` και notebook `experiments/04_opensearch.ipynb`.
+- Index `pages_minilm`: BM25 με k1 = 1,2, b = 0,75 σε δύο πεδία (standard και english analyzer)· HNSW με Faiss, cosinesimil, M = 16, ef_construction = 100, ef_search = 100.
+- Φόρτωσα τις 1.230 σελίδες και τα ίδια embeddings MiniLM του πρωτοτύπου (ένα πράγμα αλλάζει τη φορά): 1,3 s, 0 λάθη.
+
+**Τι βρήκα:**
+- **standard analyzer:** κρατά ενωμένα το `4,835` και το `fy22`, βγάζει σύμβολα (`2024?` → `2024`), κάνει πεζά, δεν αφαιρεί stopwords.
+- **english analyzer:** αφαιρεί λίγα stopwords (το `what` μένει) και κάνει stemming: cyclicality/cyclical → cyclic, activities/activity → activ, production/products → product, operating/operations → oper. Το geographies/geographic **δεν** ενώνεται.
+- Το `FY22` ≠ `2022` μένει και στους δύο analyzers.
+- Το OpenSearch μετατρέπει το cosine σε (1 + cos)/2: άλλα σκορ, ίδιες θέσεις.
+- Ο χρόνος indexing (1,3 s) δεν περιλαμβάνει τα embeddings και μετράει L και D μαζί. Για το ΕΕ4 χρειάζονται χωριστές μετρήσεις.
+
+**Αποτέλεσμα (30 ερωτήσεις, hit@5 / διάμεσο rank):**
+
+| | hit@5 | Διάμεσο rank |
+| --- | --- | --- |
+| L rank_bm25 (πρωτότυπο) | 6/30 | 41 |
+| L OpenSearch standard | 5/30 | 54 |
+| L OpenSearch english | 6/30 | 27,5 |
+| D ακριβής (πρωτότυπο) | 9/30 | 19 |
+| D OpenSearch HNSW | 9/30 | 19 |
+
+- Το HNSW έδωσε ίδια αποτελέσματα με την ακριβή αναζήτηση (2 ερωτήσεις με λίγο άλλη θέση, πέρα από το top-5).
+- Το BM25 του OpenSearch δεν είναι αισθητά καλύτερο από το rank_bm25. Το πρόβλημα του L είναι κυρίως το vocabulary mismatch (π.χ. AMD quick ratio: η σελίδα 55 δεν έχει τις λέξεις ratio/liquidity).
+- Ο english κερδίζει ερωτήσεις «μόνο D» (geographies 442 → 2, cyclicality 330 → 2) και χάνει ερωτήσεις «μόνο L» (production rate 1 → 9, EBITDA less capex 3 → 8).
+- **Υπόθεση:** το stemming κάνει τον L πιο όμοιο με τον D, άρα μπορεί να μειώσει το όφελος της υβριδικής. Η H-RRF θα δοκιμαστεί με τους δύο analyzers. Διαφορές μίας ερώτησης = ενδείξεις, όχι αποτέλεσμα.
+
+Commits: `95f5c68`, `381b6a4`, `5c858e6`, `00d8fbc`.
+
+---
+
+## 11/12/2026: Νέο πλάνο και επιλογή parser (Εβδομάδα 5)
+
+**Νέο πλάνο:** από 3/12 έως 11/12 δεν υπήρξε πρόοδος. Κράτησα τα κύρια (L, D, H-RRF, ingestion, μετρικές, ΕΕ3, ΕΕ4), έκανα πιο ελαφριά άλλα (papers, Zotero, H-W, ΕΕ2, production) και έκοψα reranker, δεύτερο σύνολο δεδομένων και load testing. Corpus: 84 έγγραφα. Η συγγραφή συνεχίζεται κάθε Σάββατο σε σημειώσεις.
+
+**Επιλογή parser:**
+- Κριτήρια (ορισμένα **πριν** τη μέτρηση): Docling αν οι πίνακες μένουν ενωμένοι **και** τα 84 έγγραφα χωράνε σε ≤ 8 ώρες· αλλιώς PyMuPDF.
+- AMD σελίδα 55: με PyMuPDF κάθε κελί σε χωριστή γραμμή· με Docling κάθε γραμμή ενωμένη (`| Total current liabilities | 6,369 | 4,240 |`).
+- Ταχύτητα: PyMuPDF 0,02 s/σελίδα, Docling 0,94 s/σελίδα. 84 έγγραφα = 12.013 σελίδες ≈ 3,1 ώρες.
+- **Απόφαση: Docling** (`docling==2.158.0`).
+- Για την Εβδομάδα 6: να καθαριστούν τα περιττά κενά του Markdown, κάθε chunk να κρατά τη σελίδα του, ingestion που συνεχίζει αν διακοπεί.
+
+**Απορίες:**
+-
+
+**Επόμενο βήμα:** σημειώσεις Κεφ. 2.2–2.4, Zotero, email στον καθηγητή, μετά chunking και ingestion (Εβδομάδα 6).
