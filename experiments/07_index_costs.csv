@@ -1,0 +1,4 @@
+index,chunks,load_seconds,merge_seconds,size_mb,segments
+chunks_bm25_standard,33774,2.6,0.4,34.9,1
+chunks_bm25_english,33774,2.5,0.2,32.2,1
+chunks_dense,33774,16.0,18.7,213.5,1
